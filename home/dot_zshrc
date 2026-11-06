@@ -1,0 +1,99 @@
+# Environment
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/go/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.spicetify:$PATH"
+export EDITOR=nvim
+
+export FZF_CTRL_T_OPTS="
+  --walker-skip .git,node_modules,target
+  --preview 'bat -n --color=always {}'
+  --bind 'ctrl-/:change-preview-window(down|hidden|)'"
+
+export NVM_DIR="$HOME/.nvm"
+
+# history and keybindings
+HISTFILE=~/.histfile
+HISTSIZE=10000
+SAVEHIST=10000
+bindkey -v
+
+# Zinit bootstrap
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+
+if [ ! -d "$ZINIT_HOME" ]; then
+  mkdir -p "$(dirname "$ZINIT_HOME")"
+  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+fi
+
+source "$ZINIT_HOME/zinit.zsh"
+
+autoload -Uz _zinit
+((${+_comps})) && _comps[zinit]=_zinit
+
+# zinit annexes
+zinit light-mode for \
+  zdharma-continuum/zinit-annex-as-monitor \
+  zdharma-continuum/zinit-annex-bin-gem-node \
+  zdharma-continuum/zinit-annex-patch-dl \
+  zdharma-continuum/zinit-annex-rust
+
+# completions
+zstyle :compinstall filename "$HOME/.zshrc"
+autoload -Uz compinit
+compinit
+
+# plugins
+zinit light zsh-users/zsh-autosuggestions
+zinit light zsh-users/zsh-syntax-highlighting
+
+# installation
+zinit ice as"command" from"gh-r" \
+  atclone"./starship init zsh > init.zsh; ./starship completions zsh > _starship" \
+  atpull"%atclone" src"init.zsh"
+zinit light starship/starship
+
+zinit ice as"command" from"gh-r" \
+  atclone"./zoxide init --cmd cd zsh > init.zsh" \
+  atpull"%atclone" src"init.zsh"
+zinit light ajeetdsouza/zoxide
+
+zinit ice as"command" from"gh-r" \
+  bpick"*x86_64-unknown-linux-gnu.tar.gz"
+zinit light eza-community/eza
+
+# non esssential install
+zinit ice as"command" from"gh-r" wait lucid \
+  atclone"./fzf --zsh > init.zsh" \
+  atpull"%atclone" src"init.zsh"
+zinit light junegunn/fzf
+
+zinit ice as"command" from"gh-r" wait lucid \
+  mv"bat*/bat -> bat" \
+  pick"bat"
+zinit light sharkdp/bat
+
+zinit ice as"command" from"gh-r" wait lucid \
+  bpick"*Linux_x86_64.tar.gz" \
+  pick"lazygit"
+zinit light jesseduffield/lazygit
+
+zinit ice as"command" from"gh-r" wait lucid \
+  bpick"*x86_64-unknown-linux-gnu.zip" \
+  sbin"yazi-x86_64-unknown-linux-gnu/yazi;yazi-x86_64-unknown-linux-gnu/ya"
+zinit light sxyazi/yazi
+
+zinit ice depth=1 wait lucid pick"nvm.sh"
+zinit light nvm-sh/nvm
+
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd <"$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+  command rm -f -- "$tmp"
+}
+
+# aliases
+alias ls='eza -x --color=always --icons=always --sort=type'
+alias lg='lazygit'
