@@ -770,7 +770,10 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
     Print {
-        screenshot
+        spawn "dms" "screenshot"
+    }
+    Shift+Print {
+        spawn "dms" "ipc" "call" "quickCapture" "toggle"
     }
     Ctrl+Print {
         screenshot-screen

@@ -107,6 +107,10 @@
         {
           "id": "idleInhibitor",
           "enabled": false
+        },
+        {
+          "id": "quickCapture",
+          "enabled": false
         }
       ],
       "spacing": 4,
