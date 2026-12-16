@@ -82,7 +82,7 @@ return {
 
       for type, icon in pairs(breakpoint_icons) do
         local tp = 'Dap' .. type
-        local hl = (type == 'Stopped') and 'DapStop' or 'DapBreak'
+        local hl = (type == 'Stopped') and 'DapStopped' or 'DapBreakpoint'
         vim.fn.sign_define(tp, { text = icon, texthl = hl, numhl = hl })
       end
     end,

@@ -271,7 +271,7 @@
     }
   ],
   "matugenTemplateVesktop": true,
-  "matugenTemplateNeovim": false,
+  "matugenTemplateNeovim": true,
   "acLockTimeout": 300,
   "batteryLockTimeout": 180,
   "batteryMonitorTimeout": 180,
@@ -280,5 +280,15 @@
   "acPostLockMonitorTimeout": 180,
   "iconThemeDark": "Papirus-Dark",
   "lockBeforeSuspend": true,
-  "useAutoLocation": true
+  "useAutoLocation": true,
+  "matugenTemplateNeovimSettings": {
+    "dark": {
+      "baseTheme": "gruvbox",
+      "harmony": 0.5
+    },
+    "light": {
+      "baseTheme": "gruvbox_light",
+      "harmony": 0.5
+    }
+  }
 }
