@@ -3,7 +3,6 @@ return {
   lazy = false,
   priority = 1000,
   opts = {
-    transparency = true,
     hl_override = {
       OilGitAdded = { fg = { 'base0B', 'base05', 25 } },
       OilGitModified = { fg = { 'base0A', 'base05', 40 } },
